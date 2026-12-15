@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>수박 만들기 · Fruit Pop</title>
 <meta name="claude:search" content="수박 만들기는 같은 과일 두 개를 부딪쳐 더 큰 과일로 키우는 물리 퍼즐 게임입니다. 마우스나 터치로 위치를 정해 과일을 떨어뜨리고, 블루베리부터 수박까지 11단계로 진화시켜 점수를 올립니다. 따뜻한 나무 상자 안에 귀여운 얼굴의 과일들이 쌓이는 모습이며, 수박 게임·과일 합치기·Suika Game과 비슷한 장르입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +60,42 @@ body{background:radial-gradient(ellipse at 50% 8%,#fff4cb 0,var(--theme) 70%);to
 #panel{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:#50341a80;padding:18px;touch-action:pan-y}#panel.on{display:flex}.panel-card{width:min(100%,360px);max-height:85dvh;overflow:auto;background:#fff9e9;border:3px solid #cd995e;border-radius:24px;padding:20px;text-align:center;box-shadow:0 12px 30px #51341d55}.panel-card h2{font-weight:400;font-size:28px;margin:0 0 16px}.panel-card p{font-size:16px}.panel-card button{margin:5px}.panel-card .wide{display:block;width:100%;margin:8px 0}.panel-card .row{display:flex;justify-content:space-between;padding:8px;border-bottom:1px dashed #e5c89e}
 #overOv{background:#66442688}#overOv .plain{background:#fff7dd}
 @media(max-height:590px){#app{gap:5px;padding-top:5px}#hdr button{height:35px}#controls .tool{height:35px}#hero{width:160px}.brand{font-size:42px}.home-actions{margin-top:8px}}
+
+/* Mobile viewport: canvas and its clipped wrapper MUST have identical sizes. */
+html,body{width:100%;height:100%;margin:0;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#app{width:100%;height:var(--app-height,100dvh);min-height:0;max-height:var(--app-height,100dvh);padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:8px;justify-content:center;overflow:hidden}
+#app > *{flex:none;min-height:0}
+#hdr{grid-template-columns:repeat(2,minmax(32px,46px)) minmax(52px,1fr) repeat(2,minmax(32px,46px));gap:6px}
+#hdr button,.tool{padding:2px 1px;line-height:1.12;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}
+#hdr button span,.tool span{font-size:11px;white-space:nowrap}
+#scoreBox b{font-variant-numeric:tabular-nums;font-size:clamp(22px,7vw,29px);line-height:1.05}
+#bestPill{overflow:hidden;text-overflow:ellipsis}
+#controls{gap:6px;flex:none}
+#controls .tool{flex:0 0 63px}
+#auto{padding:3px 0;white-space:nowrap;flex:0 1 auto;gap:4px;min-height:34px}
+.switch{flex:0 0 39px}
+#nextBox{flex:none;white-space:nowrap}
+#stage{flex:0 0 auto;min-width:0;min-height:0;max-width:100%;isolation:isolate;contain:layout paint}
+#cv{display:block;flex:none;width:100%;height:100%;max-width:none;max-height:none;touch-action:none}
+#chain{flex:none;display:block}
+#home,#panel{bottom:auto;height:var(--app-height,100dvh);padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.panel-card{max-height:calc(var(--app-height,100dvh) - 48px)}
+#app.compact{gap:5px;padding-top:max(5px,env(safe-area-inset-top,0px));padding-bottom:max(5px,env(safe-area-inset-bottom,0px))}
+#app.compact #hdr button,#app.compact #controls .tool{height:36px;font-size:17px;gap:1px}
+#app.compact #hdr button span,#app.compact .tool span{font-size:10px}
+#app.compact #nextCv{width:30px;height:30px}
+#app.compact #scoreBox b{font-size:23px}
+#app.landscape{display:grid;grid-template-areas:"stage header" "stage controls" "stage chain";grid-template-columns:auto var(--side-width);grid-template-rows:auto auto auto;align-content:center;justify-content:center;align-items:center;column-gap:14px}
+#app.landscape #stage{grid-area:stage;align-self:center}
+#app.landscape #hdr{grid-area:header}
+#app.landscape #controls{grid-area:controls}
+#app.landscape #chain{grid-area:chain}
+#overOv{overflow:auto;padding:8px;gap:6px}
+#overOv h2{font-size:clamp(21px,7vw,36px)}
+#overOv .card{min-width:0;max-width:100%;padding:8px 14px}
+#overOv .btn{padding:8px 12px;font-size:20px;min-height:38px}
+#overOv .plain{padding:7px 12px}
+@media(max-width:320px){#hdr{gap:4px}#hdr button span{font-size:10px}#controls{gap:4px}#auto{font-size:12px}.switch{transform:scale(.9);transform-origin:center}#nextBox{padding:1px 4px}}
 </style>
 <div id="app">
 <header id="hdr">
@@ -222,7 +258,7 @@ function closePanel(){if(!modal)return;modal=false;if(state==='paused')state=pre
 $('closePanel').onclick=closePanel;
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))closePanel()});
 function showHome(){clearTimeout(overTimer);closePanel();state='ready';engine=null;toggleAuto(false);parts=[];pops=[];comboShow=null;warnLv=0;$('overOv').classList.remove('on');$('homeBest').textContent=best;$('home').classList.add('on');drawChain();drawNext()}
-function startPlay(){clearTimeout(overTimer);closePanel();audio();$('home').classList.remove('on');$('overOv').classList.remove('on');newGame()}
+function startPlay(){clearTimeout(overTimer);closePanel();audio();$('home').classList.remove('on');$('overOv').classList.remove('on');newGame();scheduleResize()}
 function rank(){const rows=records.slice(0,10).map((r,i)=>'<div class="row"><span>'+ (i+1)+'위</span><b>'+Number(r.score).toLocaleString()+'</b></div>').join('');openPanel('내 기록','<p>이 기기에 저장된 최고 기록</p><p>♛ '+best.toLocaleString()+'</p>'+(rows||'<p>아직 완료한 게임이 없어요.</p>'))}
 function menu(){openPanel('설정','<button class="plain wide" id="soundSetting">효과음 '+(muted?'켜기':'끄기')+'</button><button class="plain wide" id="restartSetting">새 게임</button><button class="plain wide" id="exitSetting">메인 화면</button>');$('soundSetting').onclick=()=>{muteBtn.click();$('soundSetting').textContent='효과음 '+(muted?'켜기':'끄기')};$('restartSetting').onclick=()=>{if(previousState!=='play'||confirm('현재 게임을 종료하고 새로 시작할까요?'))startPlay()};$('exitSetting').onclick=()=>{if(previousState!=='play'||confirm('현재 게임을 종료하고 메인으로 갈까요?'))showHome()}}
 $('shopBtn').onclick=()=>{openPanel('무료 테마 상점','<p>마음에 드는 배경색을 골라보세요.</p><button class="plain wide" data-theme="sun">☀ 햇살 오렌지</button><button class="plain wide" data-theme="peach">복숭아 핑크</button><button class="plain wide" data-theme="mint">싱그러운 민트</button>');$('panelBody').querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);closePanel()})};
@@ -363,7 +399,7 @@ function gameOver(){
 }
 
 /* ---------- input ---------- */
-function toX(e){const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*W}
+function toX(e){const r=cv.getBoundingClientRect();return r.width>0?Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)):W/2}
 cv.addEventListener('pointermove',e=>{if(e.isPrimary)aimX=toX(e)});
 cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;audio();aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
 cv.addEventListener('pointerup',e=>{if(!e.isPrimary)return;aimX=toX(e);if(!auto)drop()});
@@ -372,21 +408,53 @@ $('startBtn').onclick=startPlay;$('againBtn').onclick=startPlay;$('homeBtn').onc
 
 /* ---------- layout ---------- */
 let k=1,dpr=1;
+const layoutApp=$('app'),stageEl=$('stage'),headerEl=$('hdr'),controlsEl=$('controls');
+function fitLayout(width,height,headerH,controlsH,chainH,gap,landscape){
+ const side=landscape?Math.min(320,Math.max(248,Math.floor(width*.46))):0;
+ const maxW=landscape?Math.max(1,width-side-14):width;
+ const maxH=landscape?height:Math.max(1,height-headerH-controlsH-chainH-gap*3);
+ const w=Math.max(1,Math.floor(Math.min(520,maxW,maxH*W/H)));
+ return {w,h:w*H/W,uiW:landscape?side:Math.min(width,Math.max(w,Math.min(280,width)))};
+}
+function canvasSize(canvas,w,h){
+ const bw=Math.max(1,Math.round(w*dpr)),bh=Math.max(1,Math.round(h*dpr));
+ if(canvas.width!==bw)canvas.width=bw;
+ if(canvas.height!==bh)canvas.height=bh;
+}
 function resize(){
- dpr=Math.min(2,devicePixelRatio||1);
- const hdr=document.getElementById('hdr').offsetHeight;
- const controls=$('controls').offsetHeight;const availH=Math.max(120,document.getElementById('app').clientHeight-hdr-controls-40-58),availW=Math.min(innerWidth-30,520);
- let w=Math.min(availW,availH*W/H);w=Math.max(120,w);
- k=w/W;const h=w*H/W;
- cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
- document.getElementById('hdr').style.width=Math.min(innerWidth-24,Math.max(w+10,280))+'px';$('controls').style.width=$('hdr').style.width;
- const cw=w+12;chain.style.width=cw+'px';chain.style.height='40px';chain.width=Math.round(cw*dpr);chain.height=Math.round(40*dpr);
- nextCv.width=nextCv.height=Math.round(44*dpr);
+ const vv=window.visualViewport;
+ const vh=Math.max(1,Math.floor(vv&&vv.scale===1?vv.height:innerHeight));
+ const vw=Math.max(1,Math.floor(vv&&vv.scale===1?vv.width:innerWidth));
+ document.documentElement.style.setProperty('--app-height',vh+'px');
+ dpr=Math.min(2,window.devicePixelRatio||1);
+ const landscape=vw>vh*1.24&&vw>=510;
+ layoutApp.classList.toggle('compact',vh<650);
+ layoutApp.classList.toggle('landscape',landscape);
+ const style=getComputedStyle(layoutApp),num=n=>parseFloat(n)||0;
+ const width=Math.max(1,Math.min(vw,layoutApp.clientWidth)-num(style.paddingLeft)-num(style.paddingRight)-10);
+ const height=Math.max(1,layoutApp.clientHeight-num(style.paddingTop)-num(style.paddingBottom)-10);
+ const gap=num(style.rowGap)||8;
+ const chainH=layoutApp.classList.contains('compact')?34:40;
+ // Set control width before measuring, so Safari font metrics and wrapping are accounted for.
+ const guess=fitLayout(width,height,headerEl.offsetHeight,controlsEl.offsetHeight,chainH,gap,landscape);
+ layoutApp.style.setProperty('--side-width',guess.uiW+'px');
+ headerEl.style.width=controlsEl.style.width=guess.uiW+'px';
+ const fit=fitLayout(width,height,headerEl.offsetHeight,controlsEl.offsetHeight,chainH,gap,landscape);
+ const w=fit.w,h=fit.h;k=w/W;
+ headerEl.style.width=controlsEl.style.width=fit.uiW+'px';
+ layoutApp.style.setProperty('--side-width',fit.uiW+'px');
+ stageEl.style.width=w+'px';stageEl.style.height=h+'px';
+ cv.style.width=w+'px';cv.style.height=h+'px';canvasSize(cv,w,h);
+ chain.style.width=fit.uiW+'px';chain.style.height=chainH+'px';
+ canvasSize(chain,Math.max(1,fit.uiW-4),chainH-4);
+ canvasSize(nextCv,44,44);
  drawNext();drawChain();
 }
+let resizeFrame=0;
+function scheduleResize(){if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize()})}
 function drawNext(){nctx.setTransform(dpr,0,0,dpr,0,0);nctx.clearRect(0,0,44,44);if(state==='ready')return;drawFruit(nctx,next,22,25,Math.min(14,8+next*2.6))}
 function drawChain(){
- const cw=chain.width/dpr;cctx.setTransform(dpr,0,0,dpr,0,0);cctx.clearRect(0,0,cw,40);
+ const cw=chain.width/dpr;cctx.setTransform(dpr,0,0,chain.height/40,0,0);cctx.clearRect(0,0,cw,40);
  const step=cw/11;
  for(let i=0;i<11;i++){
   cctx.globalAlpha=1;
@@ -394,7 +462,11 @@ function drawChain(){
  }
  cctx.globalAlpha=1;
 }
-addEventListener('resize',resize);
+addEventListener('resize',scheduleResize,{passive:true});
+addEventListener('orientationchange',scheduleResize,{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleResize,{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleResize);
+addEventListener('pageshow',scheduleResize,{passive:true});
 
 /* ---------- render ---------- */
 function bg(c){
@@ -403,7 +475,7 @@ function bg(c){
  c.fillStyle='#c9e8e4';c.fillRect(0,FLOOR,W,H-FLOOR);c.fillStyle='#e9fffa';c.fillRect(0,FLOOR,W,3);c.fillStyle='#fff6';c.fillRect(0,DEAD_Y,9,FLOOR-DEAD_Y);c.fillRect(W-9,DEAD_Y,9,FLOOR-DEAD_Y);
 }
 function render(){
- ctx.setTransform(k*dpr,0,0,k*dpr,0,0);
+ ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
  ctx.save();
  if(shake>0){ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30)}
  bg(ctx);
