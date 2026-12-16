@@ -14,7 +14,7 @@ html,body{height:100%}
 body{margin:0;background:radial-gradient(circle at 50% 0,#fff4d6,var(--bg) 60%,#ffd88a);color:var(--ink);font:16px/1.4 'Jua',system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="https://ssw3200-ops.github.io/kids-games/ranking/rank.js"></script>
+<script src="https://ssw3200-ops.github.io/kids-games/ranking/rank.js?v=suika-3"></script>
 </head>
 <body>
 <style>
@@ -97,6 +97,14 @@ html,body{width:100%;height:100%;margin:0;overscroll-behavior:none;-webkit-text-
 #overOv .btn{padding:8px 12px;font-size:20px;min-height:38px}
 #overOv .plain{padding:7px 12px}
 @media(max-width:320px){#hdr{gap:4px}#hdr button span{font-size:10px}#controls{gap:4px}#auto{font-size:12px}.switch{transform:scale(.9);transform-origin:center}#nextBox{padding:1px 4px}}
+#modeSelect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+#modeSelect button{font:16px Jua,sans-serif;border:2px solid #d1a264;border-radius:12px;background:#fff5d7;color:#79502d;padding:8px 2px;min-height:44px;cursor:pointer}
+#modeSelect button[aria-pressed=true]{background:#e3f7b5;border-color:#639a49;color:#345c2b;box-shadow:0 2px 0 #639a49}
+#modeHint{font-size:13px;min-height:1.4em;margin:4px 0 8px;color:#79502d}
+#modeStatus{position:absolute;top:3px;left:6px;right:6px;text-align:center;color:#85572b;font-size:12px;pointer-events:none}
+#stage.danger{box-shadow:0 0 0 3px #ffb5a6,0 0 0 6px #e65348,0 8px 20px #a73c3450}
+#home{touch-action:pan-y}.kr-mode-rank{margin-top:8px;min-height:44px}#overOv .kr-mode-rank{min-height:36px;padding:4px 8px}
+@media(max-height:650px){#home{padding-top:10px;padding-bottom:10px}#hero{width:150px}.home-best{margin-bottom:4px}.home-actions{margin-top:8px}#modeSelect{margin-bottom:4px}}
 </style>
 <div id="app">
 <header id="hdr">
@@ -107,16 +115,26 @@ html,body{width:100%;height:100%;margin:0;overscroll-behavior:none;-webkit-text-
 <button id="menuBtn" aria-label="메뉴">☰<span>메뉴</span></button>
 </header>
 <div id="controls"><button class="tool" id="shakeBtn" aria-label="과일 흔들기">↔ <span id="shakeCount">무료 1회</span></button><button id="auto" aria-pressed="false"><i class="switch"></i>자동발사</button><div class="box" id="nextBox"><small>다음</small><canvas id="nextCv"></canvas></div></div>
-<div id="stage"><canvas id="cv" aria-label="과일을 떨어뜨리는 게임 영역"></canvas><div class="ov" id="overOv"><h2>게임 오버!</h2><div class="card"><div><span>점수</span><span id="fScore">0</span></div><div><span>최고 점수</span><span id="fBest">0</span></div><div class="new" id="fNew" hidden>최고 기록 갱신!</div></div><button class="btn" id="againBtn">다시 시작</button><button class="plain" id="homeBtn">메인으로</button></div></div>
+<div id="stage"><canvas id="cv" aria-label="과일을 떨어뜨리는 게임 영역"></canvas><div id="modeStatus" aria-live="polite"></div><div class="ov" id="overOv"><h2>게임 오버!</h2><div class="card"><div><span>점수</span><span id="fScore">0</span></div><div><span>최고 점수</span><span id="fBest">0</span></div><div class="new" id="fNew" hidden>최고 기록 갱신!</div></div><button class="btn" id="againBtn">다시 시작</button><button class="plain" id="homeBtn">메인으로</button></div></div>
 <canvas id="chain" aria-label="과일 진화 순서"></canvas>
 </div>
-<section id="home" class="on"><div class="home-inner"><div class="eyebrow">FRUIT POP</div><h1 class="brand">수박 만들기</h1><p class="sub">톡! 떨어뜨리고, 같은 과일을 합쳐요!</p><canvas id="hero" width="620" height="420"></canvas><p class="home-best">♛ 최고 기록 <span id="homeBest">0</span></p><button class="btn" id="startBtn">게임 시작</button><div class="home-actions"><button id="homeRank">내 기록</button><button id="howBtn">게임 방법</button><button id="homeSettings">설정</button></div></div></section>
+<section id="home" class="on"><div class="home-inner"><div class="eyebrow">FRUIT POP</div><h1 class="brand">수박 만들기</h1><p class="sub">톡! 떨어뜨리고, 같은 과일을 합쳐요!</p><canvas id="hero" width="620" height="420"></canvas><div id="modeSelect" role="group" aria-label="난이도 선택"><button data-mode="easy" aria-pressed="false">🌱 쉬움</button><button data-mode="normal" aria-pressed="true">🍊 보통</button><button data-mode="hard" aria-pressed="false">🔥 어려움</button></div><p id="modeHint"></p><p class="home-best">♛ 최고 기록 <span id="homeBest">0</span></p><button class="btn" id="startBtn">게임 시작</button><div class="home-actions"><button id="homeRank">내 기록</button><button id="howBtn">게임 방법</button><button id="homeSettings">설정</button></div></div></section>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="panel-card"><h2 id="panelTitle"></h2><div id="panelBody"></div><button class="plain" id="closePanel">닫기</button></div></div><button id="mute" style="display:none" hidden aria-label="소리 켜기/끄기"></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 {
 const {Engine,Bodies,Body,Composite,Events}=Matter;
-const W=400,H=640,DEAD_Y=104,DROP_Y=56,FLOOR=H-18,TAU=Math.PI*2;
+const W=400,H=640,DROP_Y=56,FLOOR=H-18,TAU=Math.PI*2;
+const MODES={
+ easy:{label:'쉬움',inset:0,dead:89,grace:4,friction:.22,bounce:.13,guide:true,weights:[[34,30,22,14],[30,27,23,15,5],[27,25,23,17,8],[25,24,22,18,11],[23,23,22,19,13]],hint:'넓은 상자 · 과일 4~5종 · 위험선 여유'},
+ normal:{label:'보통',inset:10,dead:112,grace:3,friction:.38,bounce:.08,guide:true,weights:[[27,27,25,21],[24,24,21,19,12],[20,20,19,17,14,10],[16,18,18,18,16,14],[14,16,17,18,18,17]],hint:'점수마다 과일 4~6종 · 점점 어려워져요'},
+ hard:{label:'어려움',inset:24,dead:137,grace:2,friction:.52,bounce:.035,guide:false,weights:[[18,18,18,17,16,13],[15,16,17,18,18,16],[12,14,16,18,20,20],[10,12,15,19,22,22],[8,10,14,20,24,24]],hint:'좁은 상자 · 과일 6종 · 가이드 없음'}
+};
+let mode='normal',level=1;
+const cfg=()=>MODES[mode],rankId=()=>('suika-'+mode);
+const levelFor=n=>1+[500,1000,2000,3000].filter(t=>n>=t).length;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const fruitX=(x,r)=>clamp(x,cfg().inset+r,W-cfg().inset-r);
 
 const FRUITS=[
 {name:'블루베리',r:14,c:'#4d66df',s:2},
@@ -236,18 +254,38 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const nextCv=document.getElementById('nextCv'),nctx=nextCv.getContext('2d');
 const chain=document.getElementById('chain'),cctx=chain.getContext('2d');
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
-let best=0;try{best=+localStorage.getItem('suika_best')||0}catch(e){}
-bestEl.textContent=best;document.getElementById('homeBest').textContent=best;
+let best=0;
 
 let engine,state='ready',score=0,cur=0,next=0,aimX=W/2,canDrop=true,dropTimer=0;
 let queue=[],parts=[],pops=[],combo=0,lastMerge=0,comboShow=null,shake=0,maxLv=0,warnLv=0,warnBeep=0,clock=0;
 
-const randLv=()=>Math.floor(Math.random()*5);
+const randLv=()=>{const weights=cfg().weights[level-1];let n=Math.random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length;i++){n-=weights[i];if(n<0)return i}return weights.length-1};
 const $=id=>document.getElementById(id);
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}};
 let auto=false,autoWait=0,shakes=1,modal=false,previousState='ready',overTimer=0;
-let records=load('suika_records',[]);if(!Array.isArray(records))records=[];
+let records=[];
+function selectMode(value){
+ if(!Object.hasOwn(MODES,value)||state==='play'||state==='paused')return;
+ mode=value;level=1;save('suika_mode',mode);
+ best=Math.max(0,Number(load('suika_best_'+mode,0))||0);
+ records=load('suika_records_'+mode,[]);if(!Array.isArray(records))records=[];
+ bestEl.textContent=best;$('homeBest').textContent=best;
+ $('modeHint').textContent=cfg().hint;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ updateStatus();
+}
+function updateStatus(){$('modeStatus').textContent=cfg().label+' · Lv. '+level;}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+const requestedMode=new URLSearchParams(location.search).get('mode')||load('suika_mode','normal');
+selectMode(Object.hasOwn(MODES,requestedMode)?requestedMode:'normal');
+function openOnline(){
+ if(window.KidsRank?.games?.some(g=>g.id===rankId())){
+  const resume=state==='play';if(resume)state='paused';
+  try{window.KidsRank.open(rankId());const dialog=$('kr-dialog');if(resume){if(dialog)dialog.addEventListener('close',()=>{if(state==='paused'){state='play';acc=0}},{once:true});else state='play'}}
+  catch(error){if(resume)state='play';openPanel('온라인 랭킹','<p>랭킹을 불러오지 못했어요.</p>')}
+ }else openPanel('온라인 랭킹','<p>랭킹을 아직 불러오지 못했어요. 잠시 후 다시 접속해 주세요.</p>')
+}
 let bonus=Number(load('suika_bonus',0))||0;
 const themeColors={sun:'#ffcd77',peach:'#ffc5be',mint:'#c9e9a3'};
 function setTheme(key){if(!themeColors[key])key='sun';document.documentElement.style.setProperty('--theme',themeColors[key]);save('suika_theme',key)}
@@ -258,14 +296,14 @@ function openPanel(title,body){if(modal)return;modal=true;previousState=state;if
 function closePanel(){if(!modal)return;modal=false;if(state==='paused')state=previousState;$('panel').classList.remove('on');acc=0}
 $('closePanel').onclick=closePanel;
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))closePanel()});
-function showHome(){clearTimeout(overTimer);closePanel();state='ready';engine=null;toggleAuto(false);parts=[];pops=[];comboShow=null;warnLv=0;$('overOv').classList.remove('on');$('homeBest').textContent=best;$('home').classList.add('on');drawChain();drawNext()}
+function showHome(){$('stage').classList.remove('danger');clearTimeout(overTimer);closePanel();state='ready';engine=null;toggleAuto(false);parts=[];pops=[];comboShow=null;warnLv=0;$('overOv').classList.remove('on');$('homeBest').textContent=best;$('home').classList.add('on');drawChain();drawNext()}
 function startPlay(){clearTimeout(overTimer);closePanel();audio();$('home').classList.remove('on');$('overOv').classList.remove('on');newGame();scheduleResize()}
-function rank(){const rows=records.slice(0,10).map((r,i)=>'<div class="row"><span>'+ (i+1)+'위</span><b>'+Number(r.score).toLocaleString()+'</b></div>').join('');openPanel('내 기록','<p>이 기기에 저장된 최고 기록</p><p>♛ '+best.toLocaleString()+'</p>'+(rows||'<p>아직 완료한 게임이 없어요.</p>'))}
+function rank(){const rows=records.slice(0,10).map((r,i)=>'<div class="row"><span>'+ (i+1)+'위</span><b>'+Number(r.score).toLocaleString()+'</b></div>').join('');const old=Number(load('suika_best',0))||0;openPanel(cfg().label+' 기록','<p>이 기기에 저장된 최고 기록</p><p>♛ '+best.toLocaleString()+'</p>'+(rows||'<p>아직 완료한 게임이 없어요.</p>')+(old?'<p>이전 버전 최고 기록: '+old.toLocaleString()+'</p>':'')+'<button class="plain wide" id="onlineMode">🏆 온라인 랭킹</button>');$('onlineMode').onclick=()=>{closePanel();openOnline()}}
 function menu(){openPanel('설정','<button class="plain wide" id="soundSetting">효과음 '+(muted?'켜기':'끄기')+'</button><button class="plain wide" id="restartSetting">새 게임</button><button class="plain wide" id="exitSetting">메인 화면</button>');$('soundSetting').onclick=()=>{muteBtn.click();$('soundSetting').textContent='효과음 '+(muted?'켜기':'끄기')};$('restartSetting').onclick=()=>{if(previousState!=='play'||confirm('현재 게임을 종료하고 새로 시작할까요?'))startPlay()};$('exitSetting').onclick=()=>{if(previousState!=='play'||confirm('현재 게임을 종료하고 메인으로 갈까요?'))showHome()}}
 $('shopBtn').onclick=()=>{openPanel('무료 테마 상점','<p>마음에 드는 배경색을 골라보세요.</p><button class="plain wide" data-theme="sun">☀ 햇살 오렌지</button><button class="plain wide" data-theme="peach">복숭아 핑크</button><button class="plain wide" data-theme="mint">싱그러운 민트</button>');$('panelBody').querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);closePanel()})};
 $('rankBtn').onclick=$('homeRank').onclick=rank;
 $('menuBtn').onclick=$('homeSettings').onclick=menu;
-$('howBtn').onclick=()=>openPanel('게임 방법','<p>과일을 좌우로 움직인 뒤 손을 떼면 떨어져요.</p><p>같은 과일 두 개가 만나면 더 큰 과일로 변해요. 수박 두 개를 합치면 보너스!</p><p>과일이 위험선을 3초 이상 넘으면 게임이 끝나요.</p><p>자동발사와 흔들기 아이템도 활용해 보세요.</p>');
+$('howBtn').onclick=()=>openPanel('게임 방법','<p>과일을 좌우로 움직인 뒤 손을 떼면 떨어져요.</p><p>같은 과일 두 개가 만나면 더 큰 과일로 변해요. 수박 두 개를 합치면 보너스!</p><p>점수 500 / 1,000 / 2,000 / 3,000에서 레벨이 올라가요. 위험선을 계속 넘으면 난이도에 따라 2~4초 뒤 게임이 끝나요. 한 번의 낙하에서 연쇄 합체하면 최대 3배 보너스!</p><p>자동발사와 흔들기 아이템도 활용해 보세요.</p>');
 const dateKey=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 $('giftBtn').onclick=()=>{const claimed=load('suika_gift_date','')===dateKey();openPanel('오늘의 선물',claimed?'<p>오늘 선물은 이미 받았어요.</p><p>내일 다시 만나요!</p>':'<p>흔들기 아이템 1개를 받아요!</p><button class="plain wide" id="claimGift">무료 받기</button>');if(!claimed)$('claimGift').onclick=()=>{if(load('suika_gift_date','')!==dateKey()){bonus++;save('suika_bonus',bonus);save('suika_gift_date',dateKey());updateShake()}closePanel()}};
 $('auto').onclick=()=>{if(state==='play'){audio();toggleAuto(!auto)}};
@@ -274,24 +312,24 @@ function drawHero(){const c=$('hero').getContext('2d');c.setTransform(2,0,0,2,0,
 drawHero();updateShake();
 
 
-function newGame(){window.KidsRank?.begin('suika');
- engine=Engine.create({positionIterations:8,velocityIterations:6});engine.gravity.y=1.1;
+function newGame(){window.KidsRank?.begin(rankId());
+ engine=Engine.create({positionIterations:10,velocityIterations:8});engine.gravity.y=1.1;
  const o={isStatic:true,friction:.3,restitution:.1};
  Composite.add(engine.world,[
   Bodies.rectangle(W/2,FLOOR+50,W*2,100,o),
-  Bodies.rectangle(-50,H/2,100,H*3,o),
-  Bodies.rectangle(W+50,H/2,100,H*3,o),
+  Bodies.rectangle(cfg().inset-50,H/2,100,H*3,o),
+  Bodies.rectangle(W-cfg().inset+50,H/2,100,H*3,o),
   Bodies.rectangle(W/2,-50,W*2,100,o)]);
  const onHit=e=>{for(const p of e.pairs){const a=p.bodyA,b=p.bodyB;if(a.isFruit&&b.isFruit&&a.lv===b.lv&&!a.merging&&!b.merging){a.merging=b.merging=true;queue.push([a,b])}}};
  Events.on(engine,'collisionStart',onHit);Events.on(engine,'collisionActive',onHit);
- score=0;combo=0;queue=[];parts=[];pops=[];comboShow=null;maxLv=0;warnLv=0;warnBeep=0;clock=0;lastMerge=-10;shake=0;acc=0;aimX=W/2;shakes=1;toggleAuto(false);updateShake();
+ score=0;level=1;updateStatus();$('stage').classList.remove('danger');combo=0;queue=[];parts=[];pops=[];comboShow=null;maxLv=0;warnLv=0;warnBeep=0;clock=0;lastMerge=-10;shake=0;acc=0;aimX=W/2;shakes=1;toggleAuto(false);updateShake();
  cur=randLv();next=randLv();canDrop=true;
  state='play';scoreEl.textContent=0;drawNext();drawChain();
 }
 
 function addFruit(lv,x,y,vx=0,vy=0){
  const f=FRUITS[lv];
- const b=Bodies.circle(x,y,f.r,{restitution:.15,friction:.25,frictionAir:.005,density:.0012});
+ const b=Bodies.circle(x,y,f.r,{restitution:cfg().bounce,friction:cfg().friction,frictionStatic:.65,frictionAir:.008,density:.0012});
  b.isFruit=true;b.lv=lv;b.born=clock;b.over=0;b.lastSafe={x,y};
  Body.setVelocity(b,{x:vx,y:vy});
  Composite.add(engine.world,b);
@@ -303,13 +341,13 @@ function drop(){
  if(state!=='play'||!canDrop)return;
  if(!Number.isFinite(aimX))aimX=W/2;
  audio();
- const r=FRUITS[cur].r;aimX=Math.max(r+1,Math.min(W-r-1,aimX));
+ const r=FRUITS[cur].r;aimX=fruitX(aimX,r+1);combo=0;lastMerge=-10;
  addFruit(cur,aimX,DROP_Y);sfx.drop();
  canDrop=false;dropTimer=.45;
  cur=next;next=randLv();drawNext();
 }
 
-function addScore(n){score+=n;scoreEl.textContent=score;scoreEl.parentElement.animate?.([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:180})}
+function addScore(n){score+=n;scoreEl.textContent=score;const newLevel=levelFor(score);if(newLevel>level){level=newLevel;updateStatus();pops.push({x:W/2,y:H*.25,t:'LEVEL '+level+'!',life:1.6,size:30,c:'#ffbd32'});tone(660,.18,'triangle',.15,990)}scoreEl.parentElement.animate?.([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:180})}
 
 function burst(x,y,col,n,spd){for(let i=0;i<n;i++){const a=Math.random()*TAU,s=spd*(.4+Math.random());parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,life:1,c:Math.random()<.3?'#fff':col,sz:2+Math.random()*4})}}
 
@@ -319,7 +357,7 @@ function protectFruits(){
  const world=engine.world;
  for(const b of Composite.allBodies(world)){
   if(!b.isFruit)continue;
-  const r=FRUITS[b.lv].r,lo=r,hi=W-r,bottom=FLOOR-r;
+  const r=FRUITS[b.lv].r,lo=cfg().inset+r,hi=W-cfg().inset-r,bottom=FLOOR-r;
   if(!Number.isFinite(b.position.x)||!Number.isFinite(b.position.y)||!Number.isFinite(b.angle)){
    const p=b.lastSafe||{x:W/2,y:DROP_Y};
    const restored=addFruit(b.lv,Math.max(lo,Math.min(hi,Number.isFinite(p.x)?p.x:W/2)),Math.max(r,Math.min(bottom,Number.isFinite(p.y)?p.y:DROP_Y)));
@@ -350,22 +388,23 @@ function processMerges(){
   // Create the replacement first; remove parents only after creation succeeds.
   if(lv<10){
    const nl=lv+1,f=FRUITS[nl];
-   const nx=Math.max(f.r,Math.min(W-f.r,mx)),ny=Math.max(f.r,Math.min(FLOOR-f.r,my));
+   const nx=fruitX(mx,f.r),ny=Math.max(f.r,Math.min(FLOOR-f.r,my));
    const vx=(a.velocity.x+b.velocity.x)/2,vy=(a.velocity.y+b.velocity.y)/2;
    let merged;
    try{merged=addFruit(nl,nx,ny,Number.isFinite(vx)?vx:0,Number.isFinite(vy)?Math.min(0,vy):0)}
    catch(error){a.merging=b.merging=false;console.error('Fruit merge creation failed',error);continue}
    if(!merged||!Composite.get(w,merged.id,'body')){a.merging=b.merging=false;continue}
+   if(ny-f.r<cfg().dead){merged.over=Math.max(a.over,b.over);merged.born=Math.min(a.born,b.born)}
   }
   Composite.remove(w,a);Composite.remove(w,b);
-  combo=clock-lastMerge<1.2?combo+1:1;lastMerge=clock;
+  combo=clock-lastMerge<1.5?combo+1:1;lastMerge=clock;
   if(lv===10){
-   const gain=MELON_BONUS*combo;addScore(gain);
+   const gain=MELON_BONUS;addScore(gain);
    burst(mx,my,'#ff4d6d',60,9);burst(mx,my,'#2f9e45',40,7);shake=.5;sfx.melon();
-   pops.push({x:mx,y:my,t:`수박 2개 보너스 +${gain}`,life:1.6,size:30,c:'#ff2e63'});
+   pops.push({x:mx,y:my,t:`DOUBLE 수박! +${gain}`,life:1.6,size:30,c:'#ff2e63'});
   }else{
    const nl=lv+1,f=FRUITS[nl];
-   const gain=Math.floor(f.s*(1+(combo-1)*.5));addScore(gain);
+   const gain=f.s*Math.min(3,combo);addScore(gain);
    burst(mx,my,f.c,10+nl*2,2+nl*.4);sfx.merge(nl,combo);
    if(nl>=8)shake=.18;
    if(nl===10){sfx.melon();pops.push({x:mx,y:my-30,t:'수박 완성!',life:1.6,size:28,c:'#2f9e45'})}
@@ -380,19 +419,20 @@ function checkDead(dt){
  let worst=0;
  for(const b of Composite.allBodies(engine.world)){
   if(!b.isFruit)continue;
-  if(clock-b.born>1&&b.position.y-FRUITS[b.lv].r<DEAD_Y)b.over+=dt;else b.over=Math.max(0,b.over-dt*2);
+  if(clock-b.born>1&&b.position.y-FRUITS[b.lv].r<cfg().dead)b.over+=dt;else b.over=Math.max(0,b.over-dt*2);
   worst=Math.max(worst,b.over);
  }
  warnLv=worst;
- if(worst>.8){warnBeep-=dt;if(warnBeep<=0){sfx.warn();warnBeep=.5}}
- if(worst>3)gameOver();
+ $('stage').classList.toggle('danger',worst>.45);
+ if(worst>.45){warnBeep-=dt;if(warnBeep<=0){sfx.warn();warnBeep=Math.max(.2,.7-worst/cfg().grace*.5)}}else warnBeep=0;
+ if(worst>=cfg().grace)gameOver();
 }
 
-function gameOver(){window.KidsRank?.send('suika',score);
+function gameOver(){if(state!=='play')return;window.KidsRank?.send(rankId(),score);
  state='over';sfx.over();
- const isNew=score>best;if(isNew){best=score;try{localStorage.setItem('suika_best',best)}catch(e){}}
+ const isNew=score>best;if(isNew){best=score;try{localStorage.setItem('suika_best_'+mode,best)}catch(e){}}
  bestEl.textContent=best;$('homeBest').textContent=best;toggleAuto(false);
- records.push({score,date:Date.now()});records.sort((a,b)=>b.score-a.score);records=records.slice(0,10);save('suika_records',records);
+ records.push({score,date:Date.now()});records.sort((a,b)=>b.score-a.score);records=records.slice(0,10);save('suika_records_'+mode,records);
  document.getElementById('fScore').textContent=score;
  document.getElementById('fBest').textContent=best;
  document.getElementById('fNew').hidden=!isNew;document.getElementById('fNew').style.display=isNew?'flex':'none';
@@ -405,7 +445,8 @@ cv.addEventListener('pointermove',e=>{if(e.isPrimary)aimX=toX(e)});
 cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;audio();aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
 cv.addEventListener('pointerup',e=>{if(!e.isPrimary)return;aimX=toX(e);if(!auto)drop()});
 addEventListener('keydown',e=>{if(state!=='play'||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowLeft')aimX-=14;if(e.key==='ArrowRight')aimX+=14;if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
-$('startBtn').onclick=startPlay;$('againBtn').onclick=startPlay;$('homeBtn').onclick=showHome;
+for(const target of [document.querySelector('#home .home-inner'),$('overOv')]){const button=document.createElement('button');button.className='plain kr-mode-rank';button.textContent='🏆 온라인 랭킹';button.onclick=openOnline;target.append(button)}
+ $('startBtn').onclick=startPlay;$('againBtn').onclick=startPlay;$('homeBtn').onclick=showHome;
 
 /* ---------- layout ---------- */
 let k=1,dpr=1;
@@ -473,24 +514,24 @@ addEventListener('pageshow',scheduleResize,{passive:true});
 function bg(c){
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff3cb');g.addColorStop(.2,'#f9e8b9');g.addColorStop(1,'#f4dcb1');c.fillStyle=g;c.fillRect(0,0,W,H);
  for(const[x,y,r]of [[48,180,42],[325,243,56],[105,460,50],[344,550,43]]){c.save();c.translate(x,y);c.strokeStyle='#fff5';c.lineWidth=4;c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(i*TAU/6)*r,Math.sin(i*TAU/6)*r);c.stroke()}c.restore()}
- c.fillStyle='#c9e8e4';c.fillRect(0,FLOOR,W,H-FLOOR);c.fillStyle='#e9fffa';c.fillRect(0,FLOOR,W,3);c.fillStyle='#fff6';c.fillRect(0,DEAD_Y,9,FLOOR-DEAD_Y);c.fillRect(W-9,DEAD_Y,9,FLOOR-DEAD_Y);
+ c.fillStyle='#c9e8e4';c.fillRect(0,FLOOR,W,H-FLOOR);c.fillStyle='#e9fffa';c.fillRect(0,FLOOR,W,3);c.fillStyle='#fff6';c.fillRect(0,cfg().dead,9,FLOOR-cfg().dead);c.fillRect(W-9,cfg().dead,9,FLOOR-cfg().dead);
+ if(cfg().inset){c.fillStyle='#c2a27b';c.fillRect(0,0,cfg().inset,FLOOR);c.fillRect(W-cfg().inset,0,cfg().inset,FLOOR);c.fillStyle='#fff7dd';c.fillRect(cfg().inset-3,0,3,FLOOR);c.fillRect(W-cfg().inset,0,3,FLOOR);}
 }
 function render(){
  ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
  ctx.save();
- if(shake>0){ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30)}
+ if(shake>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ctx.translate((Math.random()-.5)*shake*30,(Math.random()-.5)*shake*30)}
  bg(ctx);
  // deadline
- const danger=warnLv>.8,blink=danger&&Math.floor(clock*6)%2===0;
+ const DEAD_Y=cfg().dead,danger=warnLv>.45,blink=danger&&Math.floor(clock*2)%2===0;
  ctx.setLineDash([10,8]);ctx.lineWidth=3;ctx.strokeStyle=danger?(blink?'#ff1f4b':'rgba(255,31,75,.4)'):'rgba(214,90,60,.45)';
  ctx.beginPath();ctx.moveTo(0,DEAD_Y);ctx.lineTo(W,DEAD_Y);ctx.stroke();ctx.setLineDash([]);
  if(danger){ctx.fillStyle='rgba(255,31,75,'+(blink?.18:.08)+')';ctx.fillRect(0,0,W,DEAD_Y);
-  ctx.fillStyle='#ff1f4b';ctx.font='22px Jua, sans-serif';ctx.textAlign='center';ctx.fillText('⚠ 위험! '+Math.max(0,3-warnLv).toFixed(1),W/2,DEAD_Y-10)}
+  ctx.fillStyle='#ff1f4b';ctx.font='22px Jua, sans-serif';ctx.textAlign='center';ctx.fillText('⚠ 위험! '+Math.max(0,cfg().grace-warnLv).toFixed(1),W/2,DEAD_Y-10)}
  // aim
  if(state==='play'&&canDrop){
-  const r=FRUITS[cur].r,x=Math.max(r+1,Math.min(W-r-1,aimX));
-  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.setLineDash([4,7]);
-  ctx.beginPath();ctx.moveTo(x,DROP_Y+r);ctx.lineTo(x,FLOOR);ctx.stroke();ctx.setLineDash([]);
+  const r=FRUITS[cur].r,x=fruitX(aimX,r+1);
+  if(cfg().guide){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.setLineDash([4,7]);ctx.beginPath();ctx.moveTo(x,DROP_Y+r);ctx.lineTo(x,FLOOR);ctx.stroke();ctx.setLineDash([]);}
   drawFruit(ctx,cur,x,DROP_Y,r);
  }
  // fruits
@@ -505,7 +546,7 @@ function render(){
  ctx.globalAlpha=1;ctx.textAlign='center';
  for(const p of pops){ctx.globalAlpha=Math.min(1,p.life*1.5);ctx.font=p.size+'px Jua, sans-serif';ctx.lineWidth=4;ctx.strokeStyle='rgba(90,40,10,.7)';ctx.strokeText(p.t,p.x,p.y);ctx.fillStyle=p.c;ctx.fillText(p.t,p.x,p.y)}
  if(comboShow){const a=Math.min(1,comboShow.life*2),sc=1+(1.1-comboShow.life)*.3;
-  ctx.globalAlpha=a;ctx.save();ctx.translate(W/2,H*.32);ctx.scale(sc,sc);ctx.font='40px Jua, sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#7a2a10';ctx.strokeText(comboShow.n+' COMBO!',0,0);ctx.fillStyle='#ffd23f';ctx.fillText(comboShow.n+' COMBO!',0,0);ctx.restore()}
+  ctx.globalAlpha=a;ctx.save();ctx.translate(W/2,H*.32);ctx.scale(sc,sc);ctx.font='40px Jua, sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#7a2a10';ctx.strokeText(comboShow.n+' COMBO! ×'+Math.min(3,comboShow.n),0,0);ctx.fillStyle='#ffd23f';ctx.fillText(comboShow.n+' COMBO! ×'+Math.min(3,comboShow.n),0,0);ctx.restore()}
  ctx.globalAlpha=1;ctx.restore();
 }
 
@@ -532,5 +573,6 @@ resize();
 requestAnimationFrame(loop);
 }
 </script>
-<script>window.KidsRank?.button('#home .home-inner','suika');window.KidsRank?.button('#overOv','suika')</script></body>
+</body>
 </html>
+
