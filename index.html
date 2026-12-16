@@ -14,7 +14,7 @@ html,body{height:100%}
 body{margin:0;background:radial-gradient(circle at 50% 0,#fff4d6,var(--bg) 60%,#ffd88a);color:var(--ink);font:16px/1.4 'Jua',system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="https://ssw3200-ops.github.io/kids-games/ranking/rank.js?v=top3-name-1"></script>
+<script src="https://ssw3200-ops.github.io/kids-games/ranking/rank.js?v=result-rank-2"></script>
 </head>
 <body>
 <style>
@@ -103,7 +103,7 @@ html,body{width:100%;height:100%;margin:0;overscroll-behavior:none;-webkit-text-
 #modeHint{font-size:13px;min-height:1.4em;margin:4px 0 8px;color:#79502d}
 #modeStatus{position:absolute;top:3px;left:6px;right:6px;text-align:center;color:#85572b;font-size:12px;pointer-events:none}
 #stage.danger{box-shadow:0 0 0 3px #ffb5a6,0 0 0 6px #e65348,0 8px 20px #a73c3450}
-#home{touch-action:pan-y}.kr-mode-rank{margin-top:8px;min-height:44px}#overOv .kr-mode-rank{min-height:36px;padding:4px 8px}
+#home{touch-action:pan-y}.kr-mode-rank{margin-top:8px;min-height:44px}
 @media(max-height:650px){#home{padding-top:10px;padding-bottom:10px}#hero{width:150px}.home-best{margin-bottom:4px}.home-actions{margin-top:8px}#modeSelect{margin-bottom:4px}}
 </style>
 <div id="app">
@@ -445,7 +445,7 @@ cv.addEventListener('pointermove',e=>{if(e.isPrimary)aimX=toX(e)});
 cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;audio();aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
 cv.addEventListener('pointerup',e=>{if(!e.isPrimary)return;aimX=toX(e);if(!auto)drop()});
 addEventListener('keydown',e=>{if(state!=='play'||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowLeft')aimX-=14;if(e.key==='ArrowRight')aimX+=14;if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
-for(const target of [document.querySelector('#home .home-inner'),$('overOv')]){const button=document.createElement('button');button.className='plain kr-mode-rank';button.textContent='🏆 온라인 랭킹';button.onclick=openOnline;target.append(button)}
+for(const target of [document.querySelector('#home .home-inner')]){const button=document.createElement('button');button.className='plain kr-mode-rank';button.textContent='🏆 온라인 랭킹';button.onclick=openOnline;target.append(button)}
  $('startBtn').onclick=startPlay;$('againBtn').onclick=startPlay;$('homeBtn').onclick=showHome;
 
 /* ---------- layout ---------- */
