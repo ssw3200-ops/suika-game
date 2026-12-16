@@ -14,6 +14,7 @@ html,body{height:100%}
 body{margin:0;background:radial-gradient(circle at 50% 0,#fff4d6,var(--bg) 60%,#ffd88a);color:var(--ink);font:16px/1.4 'Jua',system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://ssw3200-ops.github.io/kids-games/ranking/rank.js"></script>
 </head>
 <body>
 <style>
@@ -273,7 +274,7 @@ function drawHero(){const c=$('hero').getContext('2d');c.setTransform(2,0,0,2,0,
 drawHero();updateShake();
 
 
-function newGame(){
+function newGame(){window.KidsRank?.begin('suika');
  engine=Engine.create({positionIterations:8,velocityIterations:6});engine.gravity.y=1.1;
  const o={isStatic:true,friction:.3,restitution:.1};
  Composite.add(engine.world,[
@@ -387,7 +388,7 @@ function checkDead(dt){
  if(worst>3)gameOver();
 }
 
-function gameOver(){
+function gameOver(){window.KidsRank?.send('suika',score);
  state='over';sfx.over();
  const isNew=score>best;if(isNew){best=score;try{localStorage.setItem('suika_best',best)}catch(e){}}
  bestEl.textContent=best;$('homeBest').textContent=best;toggleAuto(false);
@@ -531,5 +532,5 @@ resize();
 requestAnimationFrame(loop);
 }
 </script>
-</body>
+<script>window.KidsRank?.button('#home .home-inner','suika');window.KidsRank?.button('#overOv','suika')</script></body>
 </html>
