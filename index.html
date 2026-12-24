@@ -445,7 +445,7 @@ function toX(e){const r=cv.getBoundingClientRect();return r.width>0?Math.max(0,M
 cv.addEventListener('pointermove',e=>{if(e.isPrimary)aimX=toX(e)});
 cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;audio();aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
 cv.addEventListener('pointerup',e=>{if(!e.isPrimary)return;aimX=toX(e);if(!auto)drop()});
-addEventListener('keydown',e=>{if(state!=='play'||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowLeft')aimX-=14;if(e.key==='ArrowRight')aimX+=14;if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
+addEventListener('keydown',e=>{if(state!=='play'||e.target instanceof HTMLButtonElement)return;if(e.key==='ArrowLeft')aimX=fruitX(aimX-14,FRUITS[cur].r+1);if(e.key==='ArrowRight')aimX=fruitX(aimX+14,FRUITS[cur].r+1);if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
 for(const target of [document.querySelector('#home .home-inner')]){const button=document.createElement('button');button.className='plain kr-mode-rank';button.textContent='🏆 온라인 랭킹';button.onclick=openOnline;target.append(button)}
  $('startBtn').onclick=startPlay;$('againBtn').onclick=startPlay;$('homeBtn').onclick=showHome;
 
@@ -469,9 +469,12 @@ function resize(){
  const vh=Math.max(1,Math.floor(vv&&vv.scale===1?vv.height:innerHeight));
  const vw=Math.max(1,Math.floor(vv&&vv.scale===1?vv.width:innerWidth));
  document.documentElement.style.setProperty('--app-height',vh+'px');
+ // The shared top navigation pads the body, so the game only gets the remaining height.
+ const avail=Math.max(1,vh-(parseFloat(getComputedStyle(document.body).paddingTop)||0));
+ layoutApp.style.height=layoutApp.style.maxHeight=avail+'px';
  dpr=Math.min(2,window.devicePixelRatio||1);
- const landscape=vw>vh*1.24&&vw>=510;
- layoutApp.classList.toggle('compact',vh<650);
+ const landscape=vw>avail*1.24&&vw>=510;
+ layoutApp.classList.toggle('compact',avail<650);
  layoutApp.classList.toggle('landscape',landscape);
  const style=getComputedStyle(layoutApp),num=n=>parseFloat(n)||0;
  const width=Math.max(1,Math.min(vw,layoutApp.clientWidth)-num(style.paddingLeft)-num(style.paddingRight)-10);
